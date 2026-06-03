@@ -1,7 +1,7 @@
 from setuptools import find_packages, setup
 import os
 
-package_name = 'data_processor'
+package_name = 'augmented_odometry'
 
 setup(
     name=package_name,
@@ -17,12 +17,12 @@ setup(
     zip_safe=True,
     maintainer='User',
     maintainer_email='user@example.com',
-    description='A ROS2 data processor node',
+    description='',
     license='Apache License 2.0',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'data_processor = data_processor.processor:main',
+            'augmented_odometry = augmented_odometry.odometry:main',
         ],
     },
 )

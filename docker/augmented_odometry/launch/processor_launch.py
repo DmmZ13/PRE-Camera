@@ -4,9 +4,9 @@ from launch_ros.actions import Node
 def generate_launch_description():
     return LaunchDescription([
         Node(
-            package='data_processor',
-            executable='data_processor',
-            name='data_processor',
+            package='augmented_odometry',
+            executable='augmented_odometry',
+            name='augmented_odometry',
             output='screen',
             parameters=[{'processing_rate': 3}]
         )

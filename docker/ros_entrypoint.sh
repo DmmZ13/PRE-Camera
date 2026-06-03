@@ -5,7 +5,7 @@ set -e
 source "/opt/ros/$ROS_DISTRO/setup.bash" --
 source "/root/ros2_ws/install/local_setup.bash" --
 
-export ROS_DOMAIN_ID=0
+export ROS_DOMAIN_ID=13
 
 # Welcome information
 echo "ZED ROS2 Docker Image"
@@ -23,6 +23,7 @@ echo "---------------------"
 echo 'To start a ZED camera node:'
 echo "---------------------"
 source 'install/setup.bash'
-ros2  'launch' 'zed_wrapper' 'zed_camera.launch.py' 'camera_model:=zedm' & 
-ros2 'launch' 'data_processor' 'processor_launch.py' &
+ros2  'launch' 'zed_wrapper' 'zed_camera.launch.py' 'camera_model:=zedm'  &
+# ros2 'launch' 'data_processor' 'processor_launch.py' &
+# ros2 'launch' 'augmented_odometry' 'processor_launch.py'
 exec "bash"

@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>data_processor</name>
+  <name>augmented_odometry</name>
   <version>0.0.1</version>
-  <description>A ROS2 data processor node</description>
+  <description>augmented odometry</description>
   <maintainer email="user@example.com">User</maintainer>
   <license>Apache License 2.0</license>
 

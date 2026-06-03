@@ -8,6 +8,6 @@ def generate_launch_description():
             executable='data_processor',
             name='data_processor',
             output='screen',
-            parameters=[{'processing_rate': 3}]
+            parameters=[{'processing_rate': 1}]
         )
     ])

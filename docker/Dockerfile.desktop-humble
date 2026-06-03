@@ -118,7 +118,6 @@ WORKDIR /root/ros2_ws/src
 RUN git clone https://github.com/stereolabs/zed-ros2-examples.git
 
 COPY ./data_processor /root/ros2_ws/src/data_processor
-#COPY ./zed_kalman_filter /root/ros2_ws/src/zed_kalman_filter
 
 COPY ./common_stereo.yaml /root/ros2_ws/src/zed_wrapper/config/common_stereo.yaml
 
@@ -137,10 +136,13 @@ rm -rf /var/lib/apt/lists/*
 WORKDIR /root/ros2_ws/
 # Setup environment variables
 COPY ros_entrypoint.sh /sbin/ros_entrypoint.sh
-COPY visual_odometry.py /root/ros2_ws/visual_odometry.py
 RUN sudo chmod 755 /sbin/ros_entrypoint.sh
 RUN apt-get update -y || true  && \
   python3 -m pip install --upgrade pip; python3 -m pip install pyzed scipy && \
   rm -rf /var/lib/apt/lists/*
 ENTRYPOINT ["/sbin/ros_entrypoint.sh"]
+    
+RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc && \
+    echo "source /root/ros2_ws/install/setup.bash" >> ~/.bashrc
+
 CMD ["bash"]
